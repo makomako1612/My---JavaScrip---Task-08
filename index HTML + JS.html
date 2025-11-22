@@ -1,0 +1,101 @@
+
+
+<!DOCTYPE html>
+
+<!-- # 8 დავალება ერთ ფაილად -->
+
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Examples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #posts div {
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+    #posts h3 {
+      margin: 0 0 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>JavaScript Examples</h1>
+
+  <!-- Expo function result will be shown here -->
+  <div id="expo-result"></div>
+
+  <!-- Posts will be shown here from fetch -->
+  <div id="posts"></div>
+
+  <script>
+    // Expo function - Recursive with callback
+    function expo(num, power, callback) {
+      if (power === 0) return callback(1); // Any number raised to the power 0 is 1
+
+      function recurse(n, p) {
+        if (p === 0) return 1;
+        return n * recurse(n, p - 1);
+      }
+
+      const result = recurse(num, power);
+      return callback(result);
+    }
+
+    // Example of using expo function
+    expo(5, 3, function (result) {
+      document.getElementById('expo-result').innerText = `Result of 5^3: ${result}`; 
+      // Output: 125
+    });
+
+    // Fetch function to get data from API and render to DOM
+    const container = document.getElementById("posts");
+
+    fetch("https://jsonplaceholder.typicode.com/posts")
+      .then(response => response.json())
+      .then(data => {
+        data.forEach(post => {
+          const div = document.createElement("div");
+          div.innerHTML = `
+            <h3>${post.title}</h3>
+            <p>${post.body}</p>
+            <hr>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(err => console.error("Error fetching posts:", err));
+
+    // Deep copy async function
+    function deepCopyAsync(obj) {
+      return new Promise((resolve, reject) => {
+        if (typeof obj !== "object" || obj === null) {
+          return reject("Argument is not an object!");
+        }
+
+        // Perform deep copy
+        const copy = JSON.parse(JSON.stringify(obj));
+        resolve(copy);
+      });
+    }
+
+    // Example of using deepCopyAsync function
+    const myObj = { a: 1, b: { c: 2 } };
+
+    deepCopyAsync(myObj)
+      .then(copy => {
+        console.log("Copied object:", copy);
+      })
+      .catch(err => {
+        console.error("Error:", err);
+      });
+  </script>
+
+</body>
+</html>
